@@ -1,11 +1,15 @@
 FROM postgres:17-alpine
 
-# Install AWS CLI and bash (optional but useful)
-RUN apk add --no-cache aws-cli bash
+# Install Python 3, pip, and required packages
+RUN apk add --no-cache python3 py3-pip && \
+    python3 -m venv /opt/venv && \
+    /opt/venv/bin/pip install --no-cache-dir boto3 croniter
 
-COPY backup.sh /usr/local/bin/backup.sh
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+ENV PATH="/opt/venv/bin:$PATH"
 
-RUN chmod +x /usr/local/bin/backup.sh /usr/local/bin/entrypoint.sh
+COPY backup.py /usr/local/bin/backup.py
+COPY entrypoint.py /usr/local/bin/entrypoint.py
 
-ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+RUN chmod +x /usr/local/bin/backup.py /usr/local/bin/entrypoint.py
+
+ENTRYPOINT ["python3", "/usr/local/bin/entrypoint.py"]
