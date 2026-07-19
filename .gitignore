@@ -1,0 +1,7 @@
+# Environment variables
+.env
+
+# Database backups and SQL dumps
+*.sql
+*.sql.gz
+backup/pre_upgrade_backup.sql
